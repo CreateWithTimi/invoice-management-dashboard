@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoix - Invoice Management Dashboard</title>
+    <meta
+      name="description"
+      content="Professional invoice management dashboard for tracking payments, client invoices, and financial metrics."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Theme Toggle (CSS Only) - must be first in body for sibling selector -->
+    <input
+      type="checkbox"
+      id="theme-toggle"
+      class="theme-toggle-checkbox"
+      aria-label="Toggle dark mode"
+    />
+
+    <!-- Hamburger Menu Toggle (CSS Only) -->
+    <input
+      type="checkbox"
+      id="menu-toggle"
+      class="menu-toggle-checkbox"
+      aria-label="Toggle sidebar menu"
+    />
+
+    <div class="app-container">
+      <!-- Header -->
+      <header class="header" role="banner">
+        <div class="header-left">
+          <label
+            for="menu-toggle"
+            class="hamburger"
+            tabindex="0"
+            role="button"
+            aria-label="Toggle navigation menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
+          <h1 class="brand">Invoix</h1>
+        </div>
+
+        <div class="search-container">
+          <input
+            type="search"
+            placeholder="Search invoices..."
+            class="search-input"
+            aria-label="Search invoices"
+          />
+        </div>
+
+        <div class="header-right">
+          <button class="btn-primary">+ Create Invoice</button>
+          <label
+            for="theme-toggle"
+            class="theme-toggle-btn"
+            tabindex="0"
+            role="button"
+            aria-label="Toggle dark mode"
+          >
+            <svg
+              class="theme-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </label>
+          <div class="user-profile">
+            <div class="avatar">T</div>
+            <span class="greeting">Hi Timi</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Summary Cards -->
+      <section class="summary-section" aria-label="Invoice summary metrics">
+        <div class="summary-card">
+          <div class="summary-content">
+            <p class="summary-label">Total Invoices</p>
+            <p class="summary-value">24</p>
+          </div>
+          <div class="summary-icon total">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 3v18h18"></path>
+              <path d="m19 9-5 5-4-4-3 3"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-content">
+            <p class="summary-label">Paid</p>
+            <p class="summary-value">18</p>
+          </div>
+          <div class="summary-icon paid">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-content">
+            <p class="summary-label">Pending</p>
+            <p class="summary-value">4</p>
+          </div>
+          <div class="summary-icon pending">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-content">
+            <p class="summary-label">Overdue</p>
+            <p class="summary-value">2</p>
+          </div>
+          <div class="summary-icon overdue">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"
+              ></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Layout -->
+      <div class="main-container">
+        <!-- Sidebar -->
+        <aside
+          class="sidebar"
+          role="navigation"
+          aria-label="Main navigation and filters"
+        >
+          <nav class="sidebar-nav">
+            <h2 class="sidebar-title">Navigation</h2>
+            <a href="#" class="nav-link active">
+              <svg
+                class="nav-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              Dashboard
+            </a>
+            <a href="#" class="nav-link">
+              <svg
+                class="nav-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                ></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              Invoices
+            </a>
+            <a href="#" class="nav-link">
+              <svg
+                class="nav-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              Clients
+            </a>
+            <a href="#" class="nav-link">
+              <svg
+                class="nav-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                  d="M12 1v6m0 6v6m6-12-4 4m0 0 4 4m-12-4 4-4m0 8-4 4"
+                ></path>
+              </svg>
+              Settings
+            </a>
+          </nav>
+
+          <div class="sidebar-filters">
+            <h2 class="sidebar-title">Filters</h2>
+
+            <div class="filter-group">
+              <label class="filter-label">Status</label>
+              <div class="filter-options">
+                <input type="radio" name="status" id="status-all" checked />
+                <label for="status-all" class="filter-radio">All</label>
+
+                <input type="radio" name="status" id="status-paid" />
+                <label for="status-paid" class="filter-radio">Paid</label>
+
+                <input type="radio" name="status" id="status-pending" />
+                <label for="status-pending" class="filter-radio">Pending</label>
+
+                <input type="radio" name="status" id="status-overdue" />
+                <label for="status-overdue" class="filter-radio">Overdue</label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Date Range</label>
+              <select class="filter-select">
+                <option>All Time</option>
+                <option>This Month</option>
+                <option>Last Month</option>
+                <option>Overdue Only</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Sort By</label>
+              <select class="filter-select">
+                <option>Date (Newest)</option>
+                <option>Date (Oldest)</option>
+                <option>Amount (High to Low)</option>
+                <option>Amount (Low to High)</option>
+                <option>Client Name</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sidebar-stats">
+            <div class="stat-item">
+              <span class="stat-label">Open Invoices</span>
+              <span class="stat-value">6</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Due This Week</span>
+              <span class="stat-value">3</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Invoice List -->
+        <main class="invoice-list" role="main" aria-label="Invoice list">
+          <div class="list-header">
+            <h2 class="list-title">Invoices (24)</h2>
+          </div>
+
+          <div class="invoice-items">
+            <!-- Invoice 1 - Paid -->
+            <article class="invoice-item active">
+              <div class="invoice-main">
+                <div class="invoice-info">
+                  <span class="status-badge paid">Paid</span>
+                  <span class="invoice-number">#INV-1042</span>
+                </div>
+                <p class="client-name">Acme Corporation</p>
+                <div class="invoice-dates">
+                  <span>Issue: 2025-10-01</span>
+                  <span>Due: 2025-10-15</span>
+                </div>
+              </div>
+              <div class="invoice-amount">
+                <p class="amount">$5,240.00</p>
+                <span class="arrow">→</span>
+              </div>
+            </article>
+
+            <!-- Invoice 2 - Pending -->
+            <article class="invoice-item">
+              <div class="invoice-main">
+                <div class="invoice-info">
+                  <span class="status-badge pending">Pending</span>
+                  <span class="invoice-number">#INV-1041</span>
+                </div>
+                <p class="client-name">Tech Solutions Inc</p>
+                <div class="invoice-dates">
+                  <span>Issue: 2025-10-05</span>
+                  <span>Due: 2025-10-20</span>
+                </div>
+              </div>
+              <div class="invoice-amount">
+                <p class="amount">$3,850.00</p>
+                <span class="arrow">→</span>
+              </div>
+            </article>
+
+            <!-- Invoice 3 - Overdue -->
+            <article class="invoice-item">
+              <div class="invoice-main">
+                <div class="invoice-info">
+                  <span class="status-badge overdue">Overdue</span>
+                  <span class="invoice-number">#INV-1040</span>
+                </div>
+                <p class="client-name">Creative Design Studio</p>
+                <div class="invoice-dates">
+                  <span>Issue: 2025-09-15</span>
+                  <span>Due: 2025-09-30</span>
+                </div>
+              </div>
+              <div class="invoice-amount">
+                <p class="amount">$2,100.00</p>
+                <span class="arrow">→</span>
+              </div>
+            </article>
+
+            <!-- Invoice 4 - Paid -->
+            <article class="invoice-item">
+              <div class="invoice-main">
+                <div class="invoice-info">
+                  <span class="status-badge paid">Paid</span>
+                  <span class="invoice-number">#INV-1039</span>
+                </div>
+                <p class="client-name">Global Marketing Ltd</p>
+                <div class="invoice-dates">
+                  <span>Issue: 2025-09-20</span>
+                  <span>Due: 2025-10-05</span>
+                </div>
+              </div>
+              <div class="invoice-amount">
+                <p class="amount">$6,750.00</p>
+                <span class="arrow">→</span>
+              </div>
+            </article>
+
+            <!-- Invoice 5 - Pending -->
+            <article class="invoice-item">
+              <div class="invoice-main">
+                <div class="invoice-info">
+                  <span class="status-badge pending">Pending</span>
+                  <span class="invoice-number">#INV-1038</span>
+                </div>
+                <p class="client-name">Bright Future Consulting</p>
+                <div class="invoice-dates">
+                  <span>Issue: 2025-10-08</span>
+                  <span>Due: 2025-10-22</span>
+                </div>
+              </div>
+              <div class="invoice-amount">
+                <p class="amount">$4,200.00</p>
+                <span class="arrow">→</span>
+              </div>
+            </article>
+
+            <!-- Invoice 6 - Paid -->
+            <article class="invoice-item">
+              <div class="invoice-main">
+                <div class="invoice-info">
+                  <span class="status-badge paid">Paid</span>
+                  <span class="invoice-number">#INV-1037</span>
+                </div>
+                <p class="client-name">Innovate Systems</p>
+                <div class="invoice-dates">
+                  <span>Issue: 2025-09-25</span>
+                  <span>Due: 2025-10-10</span>
+                </div>
+              </div>
+              <div class="invoice-amount">
+                <p class="amount">$8,900.00</p>
+                <span class="arrow">→</span>
+              </div>
+            </article>
+          </div>
+        </main>
+
+        <!-- Invoice Preview -->
+        <section
+          class="invoice-preview"
+          role="region"
+          aria-label="Invoice details"
+        >
+          <div class="preview-header">
+            <div class="preview-title-group">
+              <h2 class="preview-invoice-number">#INV-1042</h2>
+              <span class="status-badge paid">Paid</span>
+            </div>
+            <div class="preview-dates">
+              <div class="date-item">
+                <span class="date-label">Issue Date</span>
+                <span class="date-value">Oct 01, 2025</span>
+              </div>
+              <div class="date-item">
+                <span class="date-label">Due Date</span>
+                <span class="date-value">Oct 15, 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-section">
+            <h3 class="section-title">Client Information</h3>
+            <div class="client-details">
+              <p class="client-detail-name">Acme Corporation</p>
+              <p class="client-detail-company">Tech Division</p>
+              <p class="client-detail-email">accounting@acmecorp.com</p>
+            </div>
+          </div>
+
+          <div class="preview-section">
+            <h3 class="section-title">Line Items</h3>
+            <table class="line-items-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Qty</th>
+                  <th>Rate</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Website Development</td>
+                  <td>1</td>
+                  <td>$3,500.00</td>
+                  <td>$3,500.00</td>
+                </tr>
+                <tr>
+                  <td>UI/UX Design</td>
+                  <td>20</td>
+                  <td>$75.00</td>
+                  <td>$1,500.00</td>
+                </tr>
+                <tr>
+                  <td>Hosting Setup</td>
+                  <td>1</td>
+                  <td>$240.00</td>
+                  <td>$240.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="preview-section summary-section-preview">
+            <div class="summary-row">
+              <span class="summary-label-text">Subtotal</span>
+              <span class="summary-amount">$5,240.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label-text">Tax (0%)</span>
+              <span class="summary-amount">$0.00</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total-row">
+              <span class="summary-label-text">Total</span>
+              <span class="summary-amount-total">$5,240.00</span>
+            </div>
+          </div>
+
+          <div class="preview-section">
+            <h3 class="section-title">Payment Information</h3>
+            <div class="payment-info">
+              <div class="payment-row">
+                <span class="payment-label">Method</span>
+                <span class="payment-value">Bank Transfer</span>
+              </div>
+              <div class="payment-row">
+                <span class="payment-label">Reference</span>
+                <span class="payment-value">TXN-98765432</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-actions">
+            <button class="btn-secondary">Send Reminder</button>
+            <button class="btn-secondary">Mark as Paid</button>
+            <button class="btn-primary">Download PDF</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer" role="contentinfo">
+        <p>© 2025 Create With Timi · Invoice Dashboard (UI Only)</p>
+      </footer>
+    </div>
+  </body>
+</html>
